@@ -1634,6 +1634,12 @@ class HermesCLI:
         self.tool_progress_mode = "off" if _raw_tp is False else str(_raw_tp)
         # resume_display: "full" (show history) | "minimal" (one-liner only)
         self.resume_display = CLI_CONFIG["display"].get("resume_display", "full")
+        # resume_display_exchanges: how many user+assistant exchange pairs to show on resume
+        self.resume_display_exchanges = CLI_CONFIG["display"].get("resume_display_exchanges", 10)
+        # resume_max_user_len: max chars per user message on resume
+        self.resume_max_user_len = CLI_CONFIG["display"].get("resume_max_user_len", 300)
+        # resume_max_asst_len: max chars per assistant message on resume
+        self.resume_max_asst_len = CLI_CONFIG["display"].get("resume_max_asst_len", 200)
         # bell_on_complete: play terminal bell (\a) when agent finishes a response
         self.bell_on_complete = CLI_CONFIG["display"].get("bell_on_complete", False)
         # show_reasoning: display model thinking/reasoning before the response
@@ -3120,10 +3126,10 @@ class HermesCLI:
         if self.resume_display == "minimal":
             return
 
-        MAX_DISPLAY_EXCHANGES = 10   # max user+assistant pairs to show
-        MAX_USER_LEN = 300           # truncate user messages
-        MAX_ASST_LEN = 200           # truncate assistant text
-        MAX_ASST_LINES = 3           # max lines of assistant text
+        MAX_DISPLAY_EXCHANGES = self.resume_display_exchanges  # from config
+        MAX_USER_LEN = self.resume_max_user_len                # from config
+        MAX_ASST_LEN = self.resume_max_asst_len                # from config
+        MAX_ASST_LINES = self.resume_max_asst_len // 80        # ~6 lines per 500 chars
 
         def _strip_reasoning(text: str) -> str:
             """Remove <REASONING_SCRATCHPAD>...</REASONING_SCRATCHPAD> blocks

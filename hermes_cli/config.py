@@ -543,6 +543,9 @@ DEFAULT_CONFIG = {
         "compact": False,
         "personality": "kawaii",
         "resume_display": "full",
+        "resume_display_exchanges": 3,   # How many user+assistant exchange pairs to show on resume (default 10)
+        "resume_max_user_len": 1000,    # Max chars per user message on resume (default 300)
+        "resume_max_asst_len": 500,     # Max chars per assistant message on resume (default 200)
         "busy_input_mode": "interrupt",
         "bell_on_complete": False,
         "show_reasoning": False,

@@ -180,6 +180,18 @@ _SCHEMA_OVERRIDES: Dict[str, Dict[str, Any]] = {
         "description": "How resumed sessions display history",
         "options": ["minimal", "full", "off"],
     },
+    "display.resume_display_exchanges": {
+        "type": "number",
+        "description": "How many user+assistant exchange pairs to show on resume (e.g. 3 = show last 3 turns)",
+    },
+    "display.resume_max_user_len": {
+        "type": "number",
+        "description": "Max characters per user message when displaying resumed history",
+    },
+    "display.resume_max_asst_len": {
+        "type": "number",
+        "description": "Max characters per assistant message when displaying resumed history",
+    },
     "display.busy_input_mode": {
         "type": "select",
         "description": "Input behavior while agent is running",
